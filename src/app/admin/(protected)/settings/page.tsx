@@ -20,15 +20,23 @@ export default async function AdminSettings() {
             <input name="phone" defaultValue={settings.phone} placeholder="+7 (___) ___-__-__" />
           </label>
           <label className="field">E-mail на домене
-            <input name="email" defaultValue={settings.email} placeholder="info@suhoi-kontur.ru" />
+            <input name="email" defaultValue={settings.email} placeholder="info@продренаж.рф" />
           </label>
         </div>
         <div className="admin-grid-2">
-          <label className="field">Telegram (ссылка или ник)
+          <label className="field">Telegram (для связи)
             <input name="telegram" defaultValue={settings.telegram} placeholder="https://t.me/..." />
           </label>
           <label className="field">WhatsApp (ссылка)
             <input name="whatsapp" defaultValue={settings.whatsapp} placeholder="https://wa.me/..." />
+          </label>
+        </div>
+        <div className="admin-grid-2">
+          <label className="field">Instagram (ПРОДРЕНАЖ.РФ)
+            <input name="instagram" defaultValue={settings.instagram} placeholder="https://instagram.com/prodrenazh.rf" />
+          </label>
+          <label className="field">Telegram-канал
+            <input name="telegram_channel" defaultValue={settings.telegram_channel} placeholder="https://t.me/prodrenazh_rf" />
           </label>
         </div>
         <div className="admin-grid-3">

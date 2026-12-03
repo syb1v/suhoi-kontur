@@ -17,7 +17,7 @@ export async function notifyNewLead(lead: LeadPayload): Promise<NotifyResult> {
   if (token && chatId) {
     try {
       const text = [
-        "Новая заявка — Сухой Контур",
+        "Новая заявка — ПРОДРЕНАЖ.РФ",
         `Телефон: ${lead.phone}`,
         `Связь: ${lead.messenger}`,
         `Объект: ${lead.objectType}`,

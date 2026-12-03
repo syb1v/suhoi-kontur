@@ -8,20 +8,20 @@ export function SiteHeader({ phone = "+7 (000) 000-00-00" }: { phone?: string })
       <HeaderShrink />
       <div className="wrap topbar-inner">
         <a className="brand" href="/">
-          <span className="brand-mark"><span>СК</span></span>
-          СУХОЙ КОНТУР
+          <span className="brand-mark"><span>ПД</span></span>
+          ПРОДРЕНАЖ.РФ
         </a>
         <nav className="nav">
           <a href="/#services">Услуги</a>
+          <a href="/#work">Работы</a>
+          <a href="/#reviews">Отзывы</a>
           <a href="/#technology">Технология</a>
-          <a href="/#cases">Объекты</a>
-          <a href="/#process">Как работаем</a>
           <a href="/#faq">Вопросы</a>
         </nav>
         <div className="top-actions">
           <a className="phone" href={tel}>{phone}</a>
           <a className="cta cta-primary" href="/#estimate">
-            Вызвать инженера
+            Рассчитать проект
             <ArrowRight size={15} weight="bold" />
           </a>
         </div>

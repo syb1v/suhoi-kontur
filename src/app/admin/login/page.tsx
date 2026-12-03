@@ -38,8 +38,8 @@ export default function AdminLogin() {
       <div className="login-wrap">
         <form className="login-card" onSubmit={submit}>
           <span className="brand">
-            <span className="brand-mark"><span>СК</span></span>
-            СУХОЙ КОНТУР
+            <span className="brand-mark"><span>ПД</span></span>
+            ПРОДРЕНАЖ.РФ
           </span>
           <h1>Вход в рабочую область</h1>
           <p className="login-note">

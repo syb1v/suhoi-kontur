@@ -6,7 +6,7 @@ import { revalidatePath } from "next/cache";
 import { db } from "@/db/client";
 import { sqlite } from "@/db/client";
 import { ensureDatabase } from "@/db/init";
-import { cases, leads, services } from "@/db/schema";
+import { cases, leads, reviews, services } from "@/db/schema";
 import { isAuthenticated } from "@/lib/auth";
 
 async function guard() {
@@ -100,9 +100,42 @@ export async function deleteService(formData: FormData) {
   revalidatePath("/", "layout");
 }
 
+export async function upsertReview(formData: FormData) {
+  await guard();
+  const id = Number(formData.get("id")) || null;
+  const videoRaw = String(formData.get("video") ?? "").trim().slice(0, 300);
+  const posterUpload = await saveUpload(formData.get("posterFile"));
+  const posterRaw = String(formData.get("poster") ?? "").trim().slice(0, 300);
+  const data = {
+    author: String(formData.get("author") ?? "").trim().slice(0, 120),
+    location: String(formData.get("location") ?? "").trim().slice(0, 160),
+    task: String(formData.get("task") ?? "").trim().slice(0, 200),
+    quote: String(formData.get("quote") ?? "").trim().slice(0, 600),
+    video: videoRaw || null,
+    poster: posterUpload ?? (posterRaw || null),
+    visible: formData.get("visible") === "on",
+    sortOrder: Number(formData.get("sortOrder")) || 0,
+  };
+  if (!data.author || !data.quote) return;
+  if (id) {
+    await db.update(reviews).set(data).where(eq(reviews.id, id));
+  } else {
+    await db.insert(reviews).values(data);
+  }
+  revalidatePath("/", "layout");
+}
+
+export async function deleteReview(formData: FormData) {
+  await guard();
+  const id = Number(formData.get("id"));
+  if (!id) return;
+  await db.delete(reviews).where(eq(reviews.id, id));
+  revalidatePath("/", "layout");
+}
+
 export async function updateSettings(formData: FormData) {
   await guard();
-  const allowed = ["phone", "email", "telegram", "whatsapp", "metrika_id", "rate_per_meter", "min_price", "guarantee_years"];
+  const allowed = ["phone", "email", "telegram", "whatsapp", "instagram", "telegram_channel", "metrika_id", "rate_per_meter", "min_price", "guarantee_years"];
   for (const key of allowed) {
     const value = formData.get(key);
     if (typeof value !== "string") continue;

@@ -51,7 +51,7 @@ export default async function SeoPage({ params }: { params: Promise<{ slug: stri
     name: p.title,
     description: p.description,
     areaServed: p.type === "region" ? p.title.replace("Дренаж участка в ", "") : "Краснодарский край и Республика Адыгея",
-    provider: { "@type": "Organization", name: "Сухой Контур", url: "https://suhoi-kontur.ru" },
+    provider: { "@type": "Organization", name: "ПРОДРЕНАЖ.РФ", url: "https://xn--80ahdf7adgic.xn--p1ai" },
   };
 
   return (
@@ -66,10 +66,10 @@ export default async function SeoPage({ params }: { params: Promise<{ slug: stri
             <p className="lead lead-dark">{p.intro}</p>
             <div className="hero-actions">
               <a className="cta cta-primary" href="/#estimate">
-                Выезд инженера-замерщика бесплатно
+                Рассчитать проект
                 <ArrowRight size={15} weight="bold" />
               </a>
-              <a className="cta cta-ghost" href="/#estimate">Рассчитать смету</a>
+              <a className="cta cta-ghost" href="/#work">Смотреть объекты</a>
             </div>
           </div>
           <HeroDiagram />
@@ -109,13 +109,13 @@ export default async function SeoPage({ params }: { params: Promise<{ slug: stri
             <p className="lead lead-dark">Предварительная схема и расчёт — удалённо и бесплатно. Выезд инженера — 0 ₽ в пределах края и Адыгеи.</p>
           </div>
           <a className="cta cta-primary" href="/#estimate">
-            Получить схему и расчёт
+            Рассчитать проект
             <ArrowRight size={15} weight="bold" />
           </a>
         </div>
       </section>
 
-      <SiteFooter phone={settings.phone} email={settings.email} />
+      <SiteFooter phone={settings.phone} email={settings.email} instagram={settings.instagram} telegramChannel={settings.telegram_channel} />
       <MobileCta phone={settings.phone} />
     </main>
   );

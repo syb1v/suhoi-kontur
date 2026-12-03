@@ -15,15 +15,25 @@ const geoLinks = [
   ["Крымск", "/krymsk"],
 ];
 
-export function SiteFooter({ phone = "+7 (000) 000-00-00", email = "info@suhoi-kontur.ru" }: { phone?: string; email?: string }) {
+export function SiteFooter({
+  phone = "+7 (000) 000-00-00",
+  email = "info@продренаж.рф",
+  instagram = "",
+  telegramChannel = "",
+}: {
+  phone?: string;
+  email?: string;
+  instagram?: string;
+  telegramChannel?: string;
+}) {
   const tel = `tel:${phone.replace(/[^+\d]/g, "")}`;
   return (
     <footer className="footer">
       <div className="wrap footer-main">
         <div className="footer-brand">
           <a className="brand" href="/">
-            <span className="brand-mark"><span>СК</span></span>
-            СУХОЙ КОНТУР
+            <span className="brand-mark"><span>ПД</span></span>
+            ПРОДРЕНАЖ.РФ
           </a>
           <p>
             Инженерные системы дренажа, водоотведения и водопонижения.
@@ -46,12 +56,14 @@ export function SiteFooter({ phone = "+7 (000) 000-00-00", email = "info@suhoi-k
           <h4>Контакты</h4>
           <a href={tel}>{phone}</a>
           <a href={`mailto:${email}`}>{email}</a>
+          {instagram ? <a href={instagram} target="_blank" rel="noreferrer">Instagram</a> : null}
+          {telegramChannel ? <a href={telegramChannel} target="_blank" rel="noreferrer">Telegram-канал</a> : null}
           <a href="/#estimate">Выезд инженера — бесплатно</a>
           <a href="/llms.txt">Информация для ИИ-систем</a>
         </div>
       </div>
       <div className="wrap footer-bottom">
-        <span>© 2026 ООО «Сухой Контур». Не является публичной офертой.</span>
+        <span>© 2026 ПРОДРЕНАЖ.РФ. Не является публичной офертой.</span>
         <span>
           <a href="/admin">Вход для администратора</a>
         </span>
@@ -64,7 +76,7 @@ export function MobileCta({ phone = "+7 (000) 000-00-00" }: { phone?: string }) 
   const tel = `tel:${phone.replace(/[^+\d]/g, "")}`;
   return (
     <div className="mobile-cta">
-      <a className="cta cta-primary" href="/#estimate">Расчёт стоимости</a>
+      <a className="cta cta-primary" href="/#estimate">Рассчитать проект</a>
       <a className="cta cta-ghost" href={tel}>Позвонить</a>
     </div>
   );

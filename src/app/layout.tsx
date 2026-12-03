@@ -11,18 +11,18 @@ const mono = JetBrains_Mono({ subsets: ["cyrillic", "latin"], weight: ["400", "5
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://suhoi-kontur.ru"),
-  title: { default: "Сухой Контур — дренаж и водоотведение в Краснодарском крае", template: "%s | Сухой Контур" },
+  metadataBase: new URL("https://xn--80ahdf7adgic.xn--p1ai"),
+  title: { default: "ПРОДРЕНАЖ.РФ — дренаж и водоотведение в Краснодарском крае", template: "%s | ПРОДРЕНАЖ.РФ" },
   description: "Инженерные системы дренажа, водоотведения и водопонижения для домов и участков в Краснодарском крае и Адыгее. Официальный договор, фиксированная смета, гарантия 3 года.",
   alternates: { canonical: "/" },
-  openGraph: { type: "website", locale: "ru_RU", siteName: "Сухой Контур", title: "Сухой Контур — инженерная защита участка", description: "Проектируем и монтируем дренаж, ливневку и водопонижение по Краснодару, Адыгее и западной части края." },
+  openGraph: { type: "website", locale: "ru_RU", siteName: "ПРОДРЕНАЖ.РФ", title: "ПРОДРЕНАЖ.РФ — инженерная защита участка", description: "Проектируем и монтируем дренаж, ливневку и водопонижение по Краснодару, Адыгее и западной части края." },
   robots: { index: true, follow: true },
 };
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const settings = await getSettings();
   const metrikaId = settings.metrika_id?.trim();
-  const jsonLd = { "@context": "https://schema.org", "@type": "ProfessionalService", name: "Сухой Контур", url: "https://suhoi-kontur.ru", telephone: settings.phone, email: settings.email, description: "Инженерные системы дренажа, водоотведения и водопонижения.", areaServed: ["Краснодар", "Краснодарский край", "Республика Адыгея"], priceRange: "₽₽₽", serviceType: ["Дренаж участка", "Дренаж фундамента", "Ливневая канализация", "Водопонижение"] };
+  const jsonLd = { "@context": "https://schema.org", "@type": "ProfessionalService", name: "ПРОДРЕНАЖ.РФ", url: "https://xn--80ahdf7adgic.xn--p1ai", telephone: settings.phone, email: settings.email, description: "Инженерные системы дренажа, водоотведения и водопонижения.", areaServed: ["Краснодар", "Краснодарский край", "Республика Адыгея"], priceRange: "₽₽₽", serviceType: ["Дренаж участка", "Дренаж фундамента", "Ливневая канализация", "Водопонижение"] };
   return (
     <html lang="ru" className={`${manrope.variable} ${mono.variable}`}>
       <body>

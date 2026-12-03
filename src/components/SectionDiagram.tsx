@@ -49,17 +49,17 @@ export function CutawayDiagram() {
               <circle cx="1" cy="24" r="2.4" fill="#dcc9a3" stroke="#8a744e" strokeWidth="1" />
             </pattern>
             <pattern id="x-fabric" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-              <line x1="0" y1="0" x2="0" y2="10" stroke="#4f767d" strokeWidth="1.8" />
+              <line x1="0" y1="0" x2="0" y2="10" stroke="#7c6854" strokeWidth="1.8" />
             </pattern>
             <pattern id="x-grid" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(53,150,161,0.09)" strokeWidth="1" />
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(140,83,50,0.08)" strokeWidth="1" />
             </pattern>
             <marker id="x-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 0 L 10 5 L 0 10 z" fill="#0d9db6" />
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#8c5332" />
             </marker>
           </defs>
 
-          <rect x="0" y="0" width="920" height="530" fill="#f4f9f8" />
+          <rect x="0" y="0" width="920" height="530" fill="#faf7f2" />
           <rect x="0" y="0" width="920" height="530" fill="url(#x-grid)" />
 
           {/* ground body */}
@@ -79,8 +79,8 @@ export function CutawayDiagram() {
           <path d="M70 70 L190 70 M70 100 L190 100 M70 130 L190 130" className="x-ink-faint" />
           <rect x="90" y="160" width="80" height="170" fill="#dbd4c5" stroke="rgba(12,26,32,0.4)" strokeWidth="1.2" />
           <path d="M90 200 L170 200 M90 240 L170 240 M90 280 L170 280" className="x-ink-faint" />
-          <rect x="70" y="330" width="120" height="28" fill="#cfc8b8" stroke="rgba(12,26,32,0.4)" strokeWidth="1.2" />
-          <rect x="166" y="160" width="5" height="170" fill="#0d9db6" opacity="0.85" />
+          <rect x="70" y="330" width="120" height="28" fill="#cfc8b8" stroke="rgba(35,26,20,0.4)" strokeWidth="1.2" />
+          <rect x="166" y="160" width="5" height="170" fill="#8c5332" opacity="0.85" />
 
           {/* отмостка */}
           <g className={cls("otmostka")}>
@@ -111,11 +111,11 @@ export function CutawayDiagram() {
 
           {/* pipe */}
           <g className={cls("pipe")}>
-            <circle cx="430" cy="368" r="26" fill="#eef5f4" stroke="#4c6d73" strokeWidth="7" />
+            <circle cx="430" cy="368" r="26" fill="#faf7f2" stroke="#6e4b35" strokeWidth="7" />
             {perforations.map(([px, py], i) => (
-              <circle key={i} cx={px} cy={py} r="2.6" fill="#4c6d73" />
+              <circle key={i} cx={px} cy={py} r="2.6" fill="#6e4b35" />
             ))}
-            <path d="M 414 374 A 16 16 0 0 0 446 374" fill="#bdeaf0" opacity="0.9" />
+            <path d="M 414 374 A 16 16 0 0 0 446 374" fill="#c9d7dd" opacity="0.92" />
             <line x1="416" y1="374" x2="444" y2="374" className="x-flow" strokeWidth="2.2" />
           </g>
 
@@ -127,14 +127,14 @@ export function CutawayDiagram() {
 
           {/* well */}
           <g className={cls("well")}>
-            <rect x="690" y="174" width="80" height="296" fill="#eef5f4" stroke="rgba(12,26,32,0.45)" strokeWidth="1.5" />
+            <rect x="690" y="174" width="80" height="296" fill="#faf7f2" stroke="rgba(35,26,20,0.45)" strokeWidth="1.5" />
             {[216, 258, 300, 342, 384, 426, 468].map((y) => (
               <line key={y} x1="690" y1={y} x2="770" y2={y} className="x-ink-faint" />
             ))}
-            <rect x="694" y="360" width="72" height="106" fill="#a5e0ea" opacity="0.92" />
+            <rect x="694" y="360" width="72" height="106" fill="#c2d3da" opacity="0.92" />
             <line x1="694" y1="360" x2="766" y2="360" className="x-water" strokeDasharray="7 5" />
-            <circle cx="690" cy="400" r="11" fill="#eef5f4" stroke="#4c6d73" strokeWidth="3" />
-            <rect x="680" y="160" width="100" height="14" fill="#d9d5ca" stroke="rgba(12,26,32,0.35)" strokeWidth="1" />
+            <circle cx="690" cy="400" r="11" fill="#faf7f2" stroke="#6e4b35" strokeWidth="3" />
+            <rect x="680" y="160" width="100" height="14" fill="#d9d1c2" stroke="rgba(35,26,20,0.35)" strokeWidth="1" />
           </g>
           <path d="M 770 300 L 884 300" className="x-water" strokeWidth="2.4" markerEnd="url(#x-arrow)" />
 

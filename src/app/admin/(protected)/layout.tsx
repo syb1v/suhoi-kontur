@@ -15,8 +15,8 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         <HeaderShrink />
         <div className="wrap topbar-inner">
           <a className="brand" href="/">
-            <span className="brand-mark"><span>СК</span></span>
-            СУХОЙ КОНТУР
+            <span className="brand-mark"><span>ПД</span></span>
+            ПРОДРЕНАЖ.РФ
           </a>
           <div className="top-actions admin-top-actions">
             <span className="phone" style={{ color: "var(--muted-dark)", fontWeight: 500 }}>Рабочая область</span>

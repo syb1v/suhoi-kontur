@@ -51,3 +51,15 @@ export const services = sqliteTable("services", {
   visible: integer("visible", { mode: "boolean" }).notNull().default(true),
   sortOrder: integer("sort_order").notNull().default(0),
 });
+
+export const reviews = sqliteTable("reviews", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  author: text("author").notNull(),
+  location: text("location").notNull(),
+  task: text("task").notNull(),
+  quote: text("quote").notNull(),
+  video: text("video"),
+  poster: text("poster"),
+  visible: integer("visible", { mode: "boolean" }).notNull().default(true),
+  sortOrder: integer("sort_order").notNull().default(0),
+});
