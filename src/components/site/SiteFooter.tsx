@@ -1,3 +1,5 @@
+import { BrandLogo } from "./BrandLogo";
+
 const serviceLinks = [
   ["Дренаж участка", "/drenazh-uchastka"],
   ["Дренаж фундамента", "/drenazh-fundamenta"],
@@ -31,9 +33,8 @@ export function SiteFooter({
     <footer className="footer">
       <div className="wrap footer-main">
         <div className="footer-brand">
-          <a className="brand" href="/">
-            <span className="brand-mark"><span>ПД</span></span>
-            ПРОДРЕНАЖ.РФ
+          <a className="brand" href="/" aria-label="ПРОДРЕНАЖ.РФ — на главную">
+            <BrandLogo />
           </a>
           <p>
             Инженерные системы дренажа, водоотведения и водопонижения.

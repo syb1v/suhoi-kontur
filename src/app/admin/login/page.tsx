@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, LockKey } from "@phosphor-icons/react";
+import { BrandLogo } from "@/components/site/BrandLogo";
 
 export default function AdminLogin() {
   const router = useRouter();
@@ -38,8 +39,7 @@ export default function AdminLogin() {
       <div className="login-wrap">
         <form className="login-card" onSubmit={submit}>
           <span className="brand">
-            <span className="brand-mark"><span>ПД</span></span>
-            ПРОДРЕНАЖ.РФ
+            <BrandLogo />
           </span>
           <h1>Вход в рабочую область</h1>
           <p className="login-note">

@@ -1,4 +1,5 @@
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
+import { BrandLogo } from "./BrandLogo";
 import { HeaderShrink } from "./HeaderShrink";
 
 export function SiteHeader({ phone = "+7 (000) 000-00-00" }: { phone?: string }) {
@@ -7,9 +8,8 @@ export function SiteHeader({ phone = "+7 (000) 000-00-00" }: { phone?: string })
     <header className="topbar">
       <HeaderShrink />
       <div className="wrap topbar-inner">
-        <a className="brand" href="/">
-          <span className="brand-mark"><span>ПД</span></span>
-          ПРОДРЕНАЖ.РФ
+        <a className="brand" href="/" aria-label="ПРОДРЕНАЖ.РФ — на главную">
+          <BrandLogo />
         </a>
         <nav className="nav">
           <a href="/#services">Услуги</a>
