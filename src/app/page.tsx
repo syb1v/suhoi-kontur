@@ -78,6 +78,10 @@ const areas: [string, string][] = [
 
 export default async function Home() {
   const { settings, cases, services, reviews } = await getPublicData();
+  const ratePerMeter = Number(settings.rate_per_meter) || 3500;
+  const minPrice = Number(settings.min_price) || 200000;
+  const guaranteeYears = Number(settings.guarantee_years) || 3;
+  const fmtRub = (n: number) => new Intl.NumberFormat("ru-RU").format(n);
 
   const faqSchema = {
     "@context": "https://schema.org",
@@ -136,10 +140,10 @@ export default async function Home() {
           <p className="stats-note">
             10+ лет в гидротехнике · 500+ объектов в ЮФО.<br />Состав работ и цена фиксируются в договоре.
           </p>
-          <div className="stat"><b>от 3 500 <em>₽/м</em></b><small>базовая ставка комплекса</small></div>
+          <div className="stat"><b>от {fmtRub(ratePerMeter)} <em>₽/м</em></b><small>базовая ставка комплекса</small></div>
           <div className="stat"><b>3–7 <em>дней</em></b><small>типовой срок монтажа</small></div>
-          <div className="stat"><b>3 <em>года</em></b><small>гарантия по договору</small></div>
-          <div className="stat"><b>200 000 <em>₽</em></b><small>минимальный объект</small></div>
+          <div className="stat"><b>{guaranteeYears} <em>года</em></b><small>гарантия по договору</small></div>
+          <div className="stat"><b>{fmtRub(minPrice)} <em>₽</em></b><small>минимальный объект</small></div>
         </div>
       </section>
 
@@ -235,7 +239,7 @@ export default async function Home() {
                 </div>
               </div>
               <div className="quiz-main">
-                <Calculator />
+                <Calculator ratePerMeter={ratePerMeter} minPrice={minPrice} />
               </div>
             </div>
           </Reveal>
@@ -471,6 +475,8 @@ export default async function Home() {
       <SiteFooter
         phone={settings.phone}
         email={settings.email}
+        telegram={settings.telegram}
+        whatsapp={settings.whatsapp}
         instagram={settings.instagram}
         telegramChannel={settings.telegram_channel}
       />

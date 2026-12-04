@@ -6,7 +6,13 @@ import { track } from "@/lib/track";
 const rub = (n: number) => new Intl.NumberFormat("ru-RU").format(n) + " ₽";
 const steps = ["Объект", "Размер", "Сброс", "Контакты"];
 
-export function Calculator() {
+export function Calculator({
+  ratePerMeter = 3500,
+  minPrice = 200000,
+}: {
+  ratePerMeter?: number;
+  minPrice?: number;
+}) {
   const [step, setStep] = useState(0);
   const [length, setLength] = useState(60);
   const [drainage, setDrainage] = useState<Drainage>("well");
@@ -18,7 +24,7 @@ export function Calculator() {
   const [messenger, setMessenger] = useState("Telegram");
   const [sent, setSent] = useState(false);
   const [error, setError] = useState("");
-  const estimate = calculateEstimate(length, drainage);
+  const estimate = calculateEstimate(length, drainage, ratePerMeter, minPrice);
 
   const next = () => {
     setError("");
@@ -68,7 +74,7 @@ export function Calculator() {
           <p>
             Предварительный диапазон: <strong>{rub(estimate.min)} — {rub(estimate.max)}</strong>
             <br />
-            Формула: ({length} м × 3 500 ₽) + оборудование точки сброса.
+            Формула: ({length} м × {new Intl.NumberFormat("ru-RU").format(ratePerMeter)} ₽) + оборудование точки сброса.
           </p>
           <div className="quiz-actions" style={{ justifyContent: "flex-start" }}>
             <button className="cta cta-ghost" onClick={() => { setSent(false); setStep(0); }}>

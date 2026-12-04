@@ -20,11 +20,15 @@ const geoLinks = [
 export function SiteFooter({
   phone = "+7 (000) 000-00-00",
   email = "info@продренаж.рф",
+  telegram = "",
+  whatsapp = "",
   instagram = "",
   telegramChannel = "",
 }: {
   phone?: string;
   email?: string;
+  telegram?: string;
+  whatsapp?: string;
   instagram?: string;
   telegramChannel?: string;
 }) {
@@ -57,6 +61,8 @@ export function SiteFooter({
           <h4>Контакты</h4>
           <a href={tel}>{phone}</a>
           <a href={`mailto:${email}`}>{email}</a>
+          {telegram ? <a href={telegram} target="_blank" rel="noreferrer">Telegram (связь)</a> : null}
+          {whatsapp ? <a href={whatsapp} target="_blank" rel="noreferrer">WhatsApp</a> : null}
           {instagram ? <a href={instagram} target="_blank" rel="noreferrer">Instagram</a> : null}
           {telegramChannel ? <a href={telegramChannel} target="_blank" rel="noreferrer">Telegram-канал</a> : null}
           <a href="/#estimate">Выезд инженера — бесплатно</a>

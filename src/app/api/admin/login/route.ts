@@ -20,10 +20,13 @@ export async function POST(request: Request) {
   }
   attempts.delete(ip);
   const response = NextResponse.json({ ok: true });
+  const isHttps =
+    request.headers.get("x-forwarded-proto") === "https" ||
+    request.url.startsWith("https://");
   response.cookies.set(COOKIE, createSessionValue(), {
     httpOnly: true,
     sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
+    secure: isHttps,
     path: "/",
     maxAge: MAX_AGE,
   });

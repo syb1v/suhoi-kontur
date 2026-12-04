@@ -1,12 +1,13 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, LockKey } from "@phosphor-icons/react";
+import { ArrowRight, Eye, EyeSlash, LockKey } from "@phosphor-icons/react";
 import { BrandLogo } from "@/components/site/BrandLogo";
 
 export default function AdminLogin() {
   const router = useRouter();
   const [password, setPassword] = useState("");
+  const [showPass, setShowPass] = useState(false);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -48,15 +49,25 @@ export default function AdminLogin() {
           </p>
           <label className="form-label">
             Пароль администратора
-            <input
-              className="input"
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••••"
-              autoComplete="current-password"
-              required
-            />
+            <div className="pass-field">
+              <input
+                className="input"
+                type={showPass ? "text" : "password"}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="••••••••••"
+                autoComplete="current-password"
+                required
+              />
+              <button
+                type="button"
+                className="pass-toggle"
+                onClick={() => setShowPass((v) => !v)}
+                aria-label={showPass ? "Скрыть пароль" : "Показать пароль"}
+              >
+                {showPass ? <EyeSlash size={18} /> : <Eye size={18} />}
+              </button>
+            </div>
           </label>
           {error && <p className="login-error">{error}</p>}
           <button className="cta cta-primary" type="submit" disabled={busy}>
