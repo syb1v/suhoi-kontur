@@ -9,6 +9,7 @@ export function HeroDiagram() {
           poster="/media/loops/hero.jpg"
           label="Реальная съёмка монтажа дренажа на объектах ПРОДРЕНАЖ.РФ"
           className="hero-video"
+          priority
         />
         <div className="hero-media-caption">
           <span className="hero-media-dot" />
